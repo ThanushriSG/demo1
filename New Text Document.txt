@@ -1,0 +1,45 @@
+1. Develop a C program to implement the Process system calls (fork (), exec(), 
+wait(), create process, terminate process 
+               #include <stdio.h> 
+#include <windows.h> 
+ 
+int main() 
+{ 
+    STARTUPINFO si; 
+    PROCESS_INFORMATION pi; 
+ 
+    ZeroMemory(&si, sizeof(si)); 
+    si.cb = sizeof(si); 
+ 
+    ZeroMemory(&pi, sizeof(pi)); 
+ 
+    printf("Parent Process Started\n"); 
+    printf("Parent Process ID: %lu\n", GetCurrentProcessId()); 
+ 
+    // Create a child process 
+    if (CreateProcess( 
+        NULL, 
+        "C:\\Windows\\System32\\cmd.exe /c echo Child Process Executed", 
+        NULL, 
+        NULL, 
+        FALSE, 
+        0, 
+        NULL, 
+        NULL, 
+        &si, 
+        &pi)) 
+    { 
+        printf("\nChild Process Created Successfully\n"); 
+        printf("Child Process ID: %lu\n", pi.dwProcessId); 
+ 
+        CloseHandle(pi.hProcess); 
+        CloseHandle(pi.hThread); 
+    } 
+    else 
+    { 
+        printf("Process Creation Failed\n"); 
+    } 
+ 
+    printf("\nParent Process Terminated\n"); 
+ 
+    return 0;
